@@ -3,353 +3,346 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Freight Costs Calculator</title>
+  <title>Exporta Freight Cost Calculator</title>
   <style>
     :root{
-      --bg-1:#f4f7fb;
-      --bg-2:#eaf0ff;
-      --card:rgba(255,255,255,0.88);
-      --card-border:rgba(255,255,255,0.7);
-      --text:#172033;
-      --muted:#5f6b85;
+      --bg-1:#f3f6fb;
+      --bg-2:#e8eef8;
+      --card:rgba(255,255,255,0.92);
+      --card-border:rgba(255,255,255,0.75);
+      --text:#1f2937;
+      --muted:#667085;
       --input-bg:#ffffff;
-      --input-border:#d9e2f2;
-      --accent:#2563eb;
-      --accent-2:#1d4ed8;
-      --shadow:0 20px 60px rgba(28, 51, 84, 0.15);
-      --success-bg:#eff6ff;
-      --success-border:#c7ddff;
-      --radius:20px;
+      --input-border:#d7dfeb;
+      --brand:#0f3b63;
+      --brand-2:#184f82;
+      --brand-3:#dbe7f3;
+      --shadow:0 24px 60px rgba(15, 59, 99, 0.12);
+      --panel:#f8fbff;
+      --radius:22px;
     }
 
-    * { box-sizing:border-box; }
+    * { box-sizing: border-box; }
 
     html, body {
-      margin:0;
-      padding:0;
-      min-height:100%;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color:var(--text);
+      color: var(--text);
       background:
-        radial-gradient(circle at top left, #dbe7ff 0%, transparent 35%),
-        radial-gradient(circle at bottom right, #d7f1ff 0%, transparent 30%),
+        radial-gradient(circle at top left, rgba(15,59,99,0.08) 0%, transparent 34%),
+        radial-gradient(circle at bottom right, rgba(24,79,130,0.08) 0%, transparent 28%),
         linear-gradient(135deg, var(--bg-1), var(--bg-2));
     }
 
-    body{
-      padding:20px;
+    body {
+      padding: 20px;
     }
 
     .app {
-      width:100%;
-      max-width:1100px;
-      margin:0 auto;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
-    .card{
-      background:var(--card);
-      border:1px solid var(--card-border);
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      overflow:hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
 
-    .hero{
-      padding:28px 28px 18px;
-      background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(29,78,216,0.03));
-      border-bottom:1px solid rgba(37,99,235,0.08);
+    .hero {
+      padding: 28px 28px 22px;
+      background: linear-gradient(135deg, rgba(15,59,99,0.10), rgba(24,79,130,0.04));
+      border-bottom: 1px solid rgba(15,59,99,0.08);
     }
 
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 12px;
-      border-radius:999px;
-      background:#eaf2ff;
-      color:var(--accent-2);
-      font-size:12px;
-      font-weight:700;
-      letter-spacing:.02em;
-      margin-bottom:14px;
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
-    h1{
-      margin:0 0 8px;
-      font-size:clamp(26px, 4vw, 36px);
-      line-height:1.1;
-      font-weight:800;
+    .logo-wrap {
+      width: 180px;
+      max-width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: #fff;
+      border: 1px solid #d9e3ef;
+      border-radius: 14px;
+      padding: 8px 14px;
+      box-shadow: 0 8px 18px rgba(15,59,99,0.05);
     }
 
-    .sub{
-      margin:0;
-      color:var(--muted);
-      font-size:15px;
-      line-height:1.6;
-      max-width:780px;
+    .logo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
-    .sub strong{
-      color:var(--text);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--brand-3);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .02em;
     }
 
-    .content{
-      padding:28px;
-      display:grid;
-      grid-template-columns: 1.2fr 0.9fr;
-      gap:24px;
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.08;
+      font-weight: 800;
+      color: var(--brand);
     }
 
-    .panel{
-      background:rgba(255,255,255,0.72);
-      border:1px solid rgba(217,226,242,0.9);
-      border-radius:18px;
-      padding:20px;
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 840px;
     }
 
-    .panel-title{
-      margin:0 0 18px;
-      font-size:16px;
-      font-weight:700;
-      color:var(--text);
+    .sub strong {
+      color: var(--text);
     }
 
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(2, minmax(0, 1fr));
-      gap:16px;
+    .content {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.92fr;
+      gap: 24px;
     }
 
-    .field{
-      display:flex;
-      flex-direction:column;
-      gap:8px;
+    .panel {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid #dde6f1;
+      border-radius: 18px;
+      padding: 20px;
     }
 
-    .field.full{
-      grid-column:1 / -1;
+    .panel-title {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand);
     }
 
-    label{
-      font-size:13px;
-      font-weight:700;
-      color:#334155;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    .ctrl{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      min-height:52px;
-      border:1px solid var(--input-border);
-      border-radius:14px;
-      background:var(--input-bg);
-      padding:0 14px;
-      transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .ctrl:focus-within{
-      border-color:var(--accent);
-      box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .prefix{
-      font-weight:700;
-      color:var(--muted);
-      white-space:nowrap;
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
     }
 
-    input[type="number"],
-    input[readonly]{
-      width:100%;
-      border:0;
-      outline:none;
-      background:transparent;
-      color:var(--text);
-      font-size:16px;
-      font-weight:600;
-      padding:0;
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      background: var(--input-bg);
+      padding: 0 14px;
+      transition: border-color .2s ease, box-shadow .2s ease;
     }
 
-    input[type="number"]::placeholder{
-      color:#9aa6bd;
-      font-weight:500;
+    .ctrl:focus-within {
+      border-color: var(--brand-2);
+      box-shadow: 0 0 0 4px rgba(24,79,130,0.12);
+    }
+
+    .prefix {
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 0;
+    }
+
+    input[type="number"]::placeholder {
+      color: #9aa7b8;
+      font-weight: 500;
     }
 
     input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button{
-      -webkit-appearance:none;
-      margin:0;
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
 
-    .hint{
-      font-size:12px;
-      color:var(--muted);
-      line-height:1.5;
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
-    .actions{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      margin-top:18px;
-      flex-wrap:wrap;
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
     }
 
-    .btn{
-      appearance:none;
-      border:0;
-      cursor:pointer;
-      border-radius:12px;
-      padding:12px 16px;
-      font-size:14px;
-      font-weight:700;
-      transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(15, 59, 99, 0.16);
     }
 
-    .btn:active{
-      transform:translateY(1px);
+    .summary {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .btn-primary{
-      background:linear-gradient(135deg, var(--accent), var(--accent-2));
-      color:#fff;
-      box-shadow:0 12px 24px rgba(37,99,235,0.24);
+    .summary-top {
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      box-shadow: 0 18px 32px rgba(15,59,99,0.20);
     }
 
-    .btn-primary:hover{
-      filter:brightness(1.03);
+    .summary-top .label {
+      font-size: 13px;
+      opacity: .88;
+      margin-bottom: 8px;
     }
 
-    .btn-secondary{
-      background:#fff;
-      color:var(--text);
-      border:1px solid var(--input-border);
+    .summary-top .value {
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
 
-    .summary{
-      display:flex;
-      flex-direction:column;
-      gap:14px;
+    .summary-top .meta {
+      font-size: 13px;
+      opacity: .92;
+      line-height: 1.5;
     }
 
-    .summary-top{
-      padding:18px;
-      border-radius:18px;
-      background:linear-gradient(135deg, #1d4ed8, #2563eb);
-      color:#fff;
-      box-shadow:0 18px 30px rgba(37,99,235,0.22);
+    .breakdown {
+      background: var(--panel);
+      border: 1px solid #dbe5f0;
+      border-radius: 18px;
+      padding: 16px;
     }
 
-    .summary-top .label{
-      font-size:13px;
-      opacity:.88;
-      margin-bottom:8px;
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(31,41,55,0.08);
     }
 
-    .summary-top .value{
-      font-size:clamp(28px, 5vw, 40px);
-      font-weight:800;
-      line-height:1;
-      letter-spacing:-0.02em;
-      margin-bottom:10px;
+    .line:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
     }
 
-    .summary-top .meta{
-      font-size:13px;
-      opacity:.9;
+    .line:first-child {
+      padding-top: 0;
     }
 
-    .breakdown{
-      background:var(--success-bg);
-      border:1px solid var(--success-border);
-      border-radius:18px;
-      padding:16px;
+    .line .name {
+      font-size: 14px;
+      color: #334155;
+      font-weight: 600;
     }
 
-    .line{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding:11px 0;
-      border-bottom:1px solid rgba(23,32,51,0.08);
+    .line .val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
     }
 
-    .line:last-child{
-      border-bottom:0;
-      padding-bottom:0;
+    .total-line {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(31,41,55,0.14);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand);
     }
 
-    .line:first-child{
-      padding-top:0;
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .line .name{
-      font-size:14px;
-      color:#334155;
-      font-weight:600;
-    }
-
-    .line .val{
-      font-size:15px;
-      font-weight:800;
-      color:var(--text);
-      text-align:right;
-    }
-
-    .total-line{
-      margin-top:10px;
-      padding-top:14px;
-      border-top:1px solid rgba(23,32,51,0.14);
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      font-size:18px;
-      font-weight:800;
-    }
-
-    .footer-note{
-      margin-top:10px;
-      font-size:12px;
-      color:var(--muted);
-    }
-
-    @media (max-width: 900px){
-      .content{
-        grid-template-columns:1fr;
+    @media (max-width: 900px) {
+      .content {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 640px){
-      body{
-        padding:12px;
-      }
-
-      .hero,
-      .content{
-        padding:18px;
-      }
-
-      .grid{
-        grid-template-columns:1fr;
-      }
-
-      .actions{
-        align-items:stretch;
-      }
-
-      .actions .left,
-      .actions .right{
-        width:100%;
-      }
-
-      .btn{
-        width:100%;
-      }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .hero, .content { padding: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .logo-wrap { width: 100%; height: 60px; }
     }
   </style>
 </head>
@@ -357,17 +350,26 @@
   <div class="app">
     <div class="card">
       <div class="hero">
-        <div class="badge">Freight Cost Calculator</div>
-        <h1>Freight Costs</h1>
+        <div class="brand-header">
+          <div class="logo-wrap">
+            <img src="http://exportaglobal.co.uk/wp-content/uploads/2026/04/Basic-Logo-Red.png" alt="Exporta logo">
+          </div>
+          <div class="badge">Exporta Internal Calculator</div>
+        </div>
+
+        <h1>Freight Cost Calculator</h1>
         <p class="sub">
           Formula:
-          <strong>(Account Management + <span id="bdPctLegend">15%</span> of Business Development + Website) × Percentage</strong>
+          <strong>(AM + BD + Web)</strong>
+          → <strong>× Total %</strong>
+          → <strong>× Charge %</strong>
+          → <strong>+ Uplift %</strong>
         </p>
       </div>
 
       <div class="content">
         <section class="panel">
-          <h2 class="panel-title">Enter values</h2>
+          <h2 class="panel-title">Enter figures</h2>
 
           <div class="grid" role="group" aria-label="Calculator inputs">
             <div class="field">
@@ -395,61 +397,69 @@
             </div>
 
             <div class="field">
-              <label for="pct">Percentage (%)</label>
+              <label for="totalPct">Total Percentage (%)</label>
               <div class="ctrl">
-                <input id="pct" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="e.g. 10">
+                <input id="totalPct" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 80">
               </div>
             </div>
 
-            <div class="field full">
-              <label for="bdPct">BD Percentage (%)</label>
+            <div class="field">
+              <label for="chargePct">Charge Percentage (%)</label>
               <div class="ctrl">
-                <input id="bdPct" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="15" aria-describedby="bdPctHelp">
+                <input id="chargePct" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="6.5">
               </div>
-              <div class="hint" id="bdPctHelp">
-                Default is 15%. Change this if Business Development should use a different percentage.
+            </div>
+
+            <div class="field">
+              <label for="upliftPct">Uplift Percentage (%)</label>
+              <div class="ctrl">
+                <input id="upliftPct" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="12">
               </div>
             </div>
           </div>
 
           <div class="actions">
-            <div class="left">
-              <button class="btn btn-secondary" id="reset" type="button">Reset</button>
-            </div>
-            <div class="right hint">
-              Values update automatically as you type.
-            </div>
+            <button class="btn" id="reset" type="button">Reset</button>
+            <div class="hint">Values update automatically as you type.</div>
           </div>
         </section>
 
         <aside class="summary">
           <div class="summary-top" aria-live="polite">
-            <div class="label">Calculated Freight Cost</div>
-            <div class="value" id="grandOut">£0.00</div>
-            <div class="meta">Applied percentage: <span id="pctOut">0%</span></div>
+            <div class="label">Final Total</div>
+            <div class="value" id="finalOut">£0.00</div>
+            <div class="meta">
+              Based on <span id="metaTotalPct">0%</span> total,
+              <span id="metaChargePct">6.5%</span> charge,
+              plus <span id="metaUpliftPct">12%</span> uplift
+            </div>
           </div>
 
           <div class="breakdown">
             <div class="line">
-              <span class="name">Account Management</span>
-              <span class="val" id="amOut">£0.00</span>
+              <span class="name">Base Total (AM + BD + Web)</span>
+              <span class="val" id="baseOut">£0.00</span>
             </div>
             <div class="line">
-              <span class="name">Business Development (<span id="bdPctOut">15</span>%)</span>
-              <span class="val" id="bdOut">£0.00</span>
+              <span class="name">Adjusted Total</span>
+              <span class="val" id="adjustedOut">£0.00</span>
             </div>
             <div class="line">
-              <span class="name">Website</span>
-              <span class="val" id="webOut">£0.00</span>
+              <span class="name">Charge Value</span>
+              <span class="val" id="chargeOut">£0.00</span>
+            </div>
+            <div class="line">
+              <span class="name">Uplift Value</span>
+              <span class="val" id="upliftOut">£0.00</span>
             </div>
             <div class="total-line">
-              <span>Subtotal</span>
-              <span id="subOut">£0.00</span>
+              <span>Total</span>
+              <span id="totalOut">£0.00</span>
             </div>
           </div>
 
           <div class="footer-note">
-            This layout is responsive and suitable for embedding inside SharePoint pages.
+            Exporta branded calculator for SharePoint or GitHub Pages embed.
           </div>
         </aside>
       </div>
@@ -467,16 +477,18 @@
         am: document.getElementById('am'),
         bd: document.getElementById('bd'),
         web: document.getElementById('web'),
-        pct: document.getElementById('pct'),
-        bdPct: document.getElementById('bdPct'),
-        amOut: document.getElementById('amOut'),
-        bdOut: document.getElementById('bdOut'),
-        webOut: document.getElementById('webOut'),
-        subOut: document.getElementById('subOut'),
-        pctOut: document.getElementById('pctOut'),
-        bdPctOut: document.getElementById('bdPctOut'),
-        bdPctLegend: document.getElementById('bdPctLegend'),
-        grandOut: document.getElementById('grandOut'),
+        totalPct: document.getElementById('totalPct'),
+        chargePct: document.getElementById('chargePct'),
+        upliftPct: document.getElementById('upliftPct'),
+        baseOut: document.getElementById('baseOut'),
+        adjustedOut: document.getElementById('adjustedOut'),
+        chargeOut: document.getElementById('chargeOut'),
+        upliftOut: document.getElementById('upliftOut'),
+        totalOut: document.getElementById('totalOut'),
+        finalOut: document.getElementById('finalOut'),
+        metaTotalPct: document.getElementById('metaTotalPct'),
+        metaChargePct: document.getElementById('metaChargePct'),
+        metaUpliftPct: document.getElementById('metaUpliftPct'),
         reset: document.getElementById('reset')
       };
 
@@ -489,37 +501,44 @@
         const am = toNumber(els.am.value);
         const bd = toNumber(els.bd.value);
         const web = toNumber(els.web.value);
-        const pct = toNumber(els.pct.value);
-        const bdPct = toNumber(els.bdPct.value || 15);
+        const totalPct = toNumber(els.totalPct.value);
+        const chargePct = toNumber(els.chargePct.value);
+        const upliftPct = toNumber(els.upliftPct.value);
 
-        const bdPortion = bd * (bdPct / 100);
-        const subtotal = am + bdPortion + web;
-        const total = subtotal * (pct / 100);
+        const baseTotal = am + bd + web;
+        const adjustedTotal = baseTotal * (totalPct / 100);
+        const chargeValue = adjustedTotal * (chargePct / 100);
+        const upliftValue = chargeValue * (upliftPct / 100);
+        const finalTotal = chargeValue + upliftValue;
 
-        els.amOut.textContent = currencyFormatter.format(am);
-        els.bdOut.textContent = currencyFormatter.format(bdPortion);
-        els.webOut.textContent = currencyFormatter.format(web);
-        els.subOut.textContent = currencyFormatter.format(subtotal);
-        els.pctOut.textContent = pct + '%';
-        els.bdPctOut.textContent = bdPct;
-        els.bdPctLegend.textContent = bdPct + '%';
-        els.grandOut.textContent = currencyFormatter.format(total);
+        els.baseOut.textContent = currencyFormatter.format(baseTotal);
+        els.adjustedOut.textContent = currencyFormatter.format(adjustedTotal);
+        els.chargeOut.textContent = currencyFormatter.format(chargeValue);
+        els.upliftOut.textContent = currencyFormatter.format(upliftValue);
+        els.totalOut.textContent = currencyFormatter.format(finalTotal);
+        els.finalOut.textContent = currencyFormatter.format(finalTotal);
+
+        els.metaTotalPct.textContent = totalPct + '%';
+        els.metaChargePct.textContent = chargePct + '%';
+        els.metaUpliftPct.textContent = upliftPct + '%';
       }
 
       ['input', 'change'].forEach(function (ev) {
         els.am.addEventListener(ev, calc);
         els.bd.addEventListener(ev, calc);
         els.web.addEventListener(ev, calc);
-        els.pct.addEventListener(ev, calc);
-        els.bdPct.addEventListener(ev, calc);
+        els.totalPct.addEventListener(ev, calc);
+        els.chargePct.addEventListener(ev, calc);
+        els.upliftPct.addEventListener(ev, calc);
       });
 
       els.reset.addEventListener('click', function () {
         els.am.value = '';
         els.bd.value = '';
         els.web.value = '';
-        els.pct.value = '';
-        els.bdPct.value = 15;
+        els.totalPct.value = '';
+        els.chargePct.value = '6.5';
+        els.upliftPct.value = '12';
         calc();
         els.am.focus();
       });
